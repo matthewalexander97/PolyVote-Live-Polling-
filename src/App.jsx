@@ -1,29 +1,26 @@
-import AppShell from './components/AppShell'
-import { AppProvider, useAppContext } from './context/AppContext'
-import { appConfig } from './lib/config'
-
-function HomePage() {
-  const { appName } = useAppContext()
-
-  return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 shadow-xl shadow-black/20">
-      <p className="text-sm font-medium text-emerald-400">Welcome</p>
-      <h2 className="mt-2 text-3xl font-semibold text-white">{appName}</h2>
-      <p className="mt-4 max-w-2xl text-slate-300">{appConfig.description}</p>
-      <p className="mt-6 text-sm text-slate-400">
-        Project scaffold is ready. Next up: Supabase auth, topics, votes, and live
-        comments.
-      </p>
-    </section>
-  )
-}
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import TopicFeed from './components/TopicFeed'
+import TopicDetail from './components/TopicDetail'
+import Auth from './components/Auth'
+import CreateTopic from './components/CreateTopic'
 
 export default function App() {
   return (
-    <AppProvider>
-      <AppShell>
-        <HomePage />
-      </AppShell>
-    </AppProvider>
+    <BrowserRouter>
+      {/* Global styling wrapper for the dark theme */}
+      <div className="min-h-screen bg-slate-950 text-slate-200 selection:bg-emerald-500/30">
+        <Navbar />
+        
+        <main className="mx-auto max-w-3xl px-6 pb-12">
+          <Routes>
+            <Route path="/create" element={<CreateTopic />} />
+            <Route path="/" element={<TopicFeed />} />
+            <Route path="/topics/:id" element={<TopicDetail />} />
+            <Route path="/auth" element={<Auth />} />
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
   )
 }
