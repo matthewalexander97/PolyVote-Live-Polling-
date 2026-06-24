@@ -5,6 +5,8 @@ PolyVote is a full-stack, real-time polling and discussion platform. It allows u
 
 ![PolyVote Demo](demo.gif)
 
+    Live Application URL: https://polllive.netlify.app/
+
 ---
 
 ## 🏗 Architecture Overview
@@ -71,8 +73,6 @@ erDiagram
 🚀 Deployment Notes
 
 This application is deployed via Netlify with CI/CD enabled.
-
-    Live Application URL: https://polllive.netlify.app/
 
     Build Command: npm run build
 
