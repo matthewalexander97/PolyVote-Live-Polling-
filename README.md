@@ -22,6 +22,7 @@ The database is built on PostgreSQL (via Supabase) and relies on strict relation
 * **Row Level Security (RLS):** Policies are enforced at the database level to ensure users can only cast one vote per topic and cannot modify data belonging to other users.
 
 ### Entity-Relationship Diagram (ERD)
+
 ```mermaid
 erDiagram
     PROFILES ||--o{ TOPICS : creates
